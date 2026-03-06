@@ -1,0 +1,455 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   DEBATE ARENA — Global Design System
+   Inspired by: Valorant · League of Legends · Apex Legends · Overwatch 2
+   ──────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Core backgrounds (Valorant-dark base) ── */
+  --bg:        #0a0c10;
+  --surface:   #0f1318;
+  --surface2:  #151b24;
+  --surface3:  #1c2535;
+  --panel:     rgba(15,19,24,0.97);
+
+  /* ── Valorant palette — sharp crimson/red ── */
+  --valo:      #FF4655;
+  --valo2:     #ff6b77;
+  --valo3:     #cc2233;
+  --valo-dim:  rgba(255,70,85,0.12);
+
+  /* ── LoL palette — prestige gold ── */
+  --gold:      #C89B3C;
+  --gold2:     #e8b84b;
+  --gold3:     #f0d060;
+  --gold-dim:  rgba(200,155,60,0.12);
+
+  /* ── Apex Legends — ember orange ── */
+  --apex:      #E07B39;
+  --apex2:     #f0954d;
+  --apex-dim:  rgba(224,123,57,0.12);
+
+  /* ── Overwatch 2 — electric blue ── */
+  --ow:        #4FC3F7;
+  --ow2:       #81d4fa;
+  --ow-dim:    rgba(79,195,247,0.1);
+
+  /* ── Accent ── */
+  --purple:    #A78BFA;
+  --lime:      #39FF14;
+  --amber:     #FFAA00;
+
+  /* ── Borders ── */
+  --border:    rgba(200,155,60,0.14);
+  --border2:   rgba(200,155,60,0.36);
+  --border-v:  rgba(255,70,85,0.22);
+  --border-ow: rgba(79,195,247,0.2);
+
+  /* ── Text ── */
+  --text:      #E8E8E0;
+  --text2:     #8A9BB0;
+  --text3:     #3D5068;
+
+  /* ── HP bar colors (Apex-style) ── */
+  --hp-high:   #39FF14;
+  --hp-mid:    #FFAA00;
+  --hp-low:    #FF4655;
+
+  /* ── Typography ── */
+  --font-display: 'Barlow Condensed', sans-serif;   /* LoL/Apex headline style */
+  --font-body:    'Rajdhani', sans-serif;            /* clean body */
+  --font-mono:    'Share Tech Mono', monospace;      /* HUD data readouts */
+
+  /* ── Scan overlay ── */
+  --scan-color: rgba(200,155,60,0.025);
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar       { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold2); }
+
+/* ─── Global scanlines (Apex/Overwatch HUD style) ──────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    var(--scan-color) 2px,
+    var(--scan-color) 4px
+  );
+  animation: scanScroll 10s linear infinite;
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────────────── */
+
+/* Viewport scanline scroll */
+@keyframes scanScroll { from{background-position:0 0} to{background-position:0 100vh} }
+
+/* Looping text flicker (Valorant UI) */
+@keyframes flicker {
+  0%,94%,100% { opacity:1; }
+  95% { opacity:0.25; }
+  97% { opacity:0.9; }
+  98% { opacity:0.05; }
+}
+
+/* Glow pulses */
+@keyframes pulseGold {
+  0%,100% { box-shadow:0 0 6px rgba(200,155,60,0.3),0 0 12px rgba(200,155,60,0.15); }
+  50%     { box-shadow:0 0 24px rgba(200,155,60,0.7),0 0 48px rgba(200,155,60,0.3),0 0 80px rgba(200,155,60,0.1); }
+}
+@keyframes pulseValo {
+  0%,100% { box-shadow:0 0 6px rgba(255,70,85,0.3); }
+  50%     { box-shadow:0 0 20px rgba(255,70,85,0.6),0 0 40px rgba(255,70,85,0.25); }
+}
+@keyframes pulseOW {
+  0%,100% { box-shadow:0 0 6px rgba(79,195,247,0.3); }
+  50%     { box-shadow:0 0 20px rgba(79,195,247,0.6),0 0 40px rgba(79,195,247,0.2); }
+}
+
+/* Slide animations */
+@keyframes slideInLeft  { from{transform:translateX(-52px);opacity:0} to{transform:translateX(0);opacity:1} }
+@keyframes slideInRight { from{transform:translateX(52px);opacity:0}  to{transform:translateX(0);opacity:1} }
+@keyframes slideInUp    { from{transform:translateY(32px);opacity:0}  to{transform:translateY(0);opacity:1} }
+
+/* Misc */
+@keyframes zoomIn      { from{transform:scale(0.85);opacity:0} to{transform:scale(1);opacity:1} }
+@keyframes spin        { to{transform:rotate(360deg)} }
+@keyframes counterSpin { to{transform:rotate(-360deg)} }
+@keyframes shimmer     { 0%{background-position:-300% center} 100%{background-position:300% center} }
+@keyframes blink       { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes fadeIn      { from{opacity:0} to{opacity:1} }
+
+/* Particles */
+@keyframes particleRise {
+  0%   { transform:translateY(0) translateX(0); opacity:0.9; }
+  100% { transform:translateY(-110px) translateX(var(--px,0px)); opacity:0; }
+}
+
+/* Hex pulse (LoL style) */
+@keyframes hexPulse { 0%,100%{opacity:0.1} 50%{opacity:0.3} }
+
+/* Expanding ping ring (Apex ping system) */
+@keyframes pingRing {
+  0%   { transform:scale(1);  opacity:0.7; }
+  100% { transform:scale(2.6); opacity:0; }
+}
+
+/* VS flash (Valorant agent select) */
+@keyframes vsFlash {
+  0%,100% { opacity:1; text-shadow:0 0 20px var(--valo),0 0 60px rgba(255,70,85,0.5); }
+  50%     { opacity:0.75; text-shadow:0 0 40px var(--valo),0 0 100px rgba(255,70,85,0.8); }
+}
+
+/* Badge pop (LoL badge rewards) */
+@keyframes badgePop {
+  0%   { transform:scale(0) rotate(-20deg); opacity:0; }
+  70%  { transform:scale(1.2) rotate(4deg); opacity:1; }
+  100% { transform:scale(1) rotate(0);      opacity:1; }
+}
+
+/* Combo slam (Overwatch killstreak) */
+@keyframes comboSlam {
+  0%   { transform:translateX(-50%) scale(2.5) rotate(-8deg); opacity:0; }
+  50%  { transform:translateX(-50%) scale(0.9) rotate(2deg);  opacity:1; }
+  100% { transform:translateX(-50%) scale(1)   rotate(0);     opacity:1; }
+}
+
+/* HP drain warning (Apex health bar) */
+@keyframes warningFlash { 0%,100%{background:transparent} 50%{background:rgba(255,70,85,0.08)} }
+
+/* Ambient orb drift */
+@keyframes orbFloat {
+  0%,100% { transform:translate(0,0);        }
+  33%     { transform:translate(22px,-16px); }
+  66%     { transform:translate(-16px,10px); }
+}
+
+/* Data stream scroll (terminal) */
+@keyframes dataScroll { 0%{transform:translateY(0)} 100%{transform:translateY(-50%)} }
+
+/* Ring scan beam */
+@keyframes scanBeam { 0%{top:-4px;opacity:0.9} 100%{top:110%;opacity:0} }
+
+/* ─── Utility Classes ────────────────────────────────────────────────────── */
+
+/* LoL prestige gold shimmer */
+.gold-shimmer {
+  background: linear-gradient(135deg, var(--gold), var(--gold2), var(--gold3), var(--gold));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Valorant red */
+.valo-text {
+  color: var(--valo);
+  text-shadow: 0 0 24px rgba(255,70,85,0.5);
+}
+
+/* Overwatch blue */
+.ow-text {
+  color: var(--ow);
+  text-shadow: 0 0 20px rgba(79,195,247,0.4);
+}
+
+/* ─── Angular clip-path helpers (Valorant UI) ───────────────────────────── */
+.clip-sm  { clip-path: polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); }
+.clip-md  { clip-path: polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); }
+.clip-lg  { clip-path: polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px)); }
+.clip-hex { clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); }
+
+/* ─── Corner bracket decorations (LoL panel style) ──────────────────────── */
+.corners { position: relative; }
+.corners::before,
+.corners::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+}
+.corners::before { top:0; left:0; border-top:2px solid var(--gold); border-left:2px solid var(--gold); }
+.corners::after  { bottom:0; right:0; border-bottom:2px solid var(--gold); border-right:2px solid var(--gold); }
+
+/* ─── Text input (Valorant command style) ───────────────────────────────── */
+.debate-input {
+  width: 100%;
+  background: rgba(5,7,12,0.98);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  padding: 12px 14px;
+  resize: none;
+  outline: none;
+  line-height: 1.58;
+  transition: all 0.3s;
+  clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+}
+.debate-input:focus {
+  border-color: var(--gold2);
+  box-shadow: 0 0 20px rgba(200,155,60,0.12), inset 0 0 20px rgba(200,155,60,0.03);
+}
+.debate-input::placeholder { color: var(--text3); }
+
+/* ─── Buttons ────────────────────────────────────────────────────────────── */
+
+/* Primary CTA — Valorant ACTION button style */
+.btn-primary {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  padding: 17px 32px;
+  background: linear-gradient(135deg, rgba(255,70,85,0.18), rgba(255,70,85,0.08));
+  border: 2px solid var(--valo);
+  color: var(--valo);
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 0 24px rgba(255,70,85,0.15);
+  animation: pulseValo 2.5s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,70,85,0.18), transparent);
+  transition: left 0.5s;
+}
+.btn-primary:hover::before { left: 100%; }
+.btn-primary:hover {
+  background: linear-gradient(135deg, rgba(255,70,85,0.3), rgba(255,70,85,0.16));
+  transform: translateY(-1px);
+  box-shadow: 0 6px 28px rgba(255,70,85,0.3);
+}
+.btn-primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  animation: none;
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text3);
+  clip-path: none;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Ghost — secondary action */
+.btn-ghost {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  padding: 7px 16px;
+  background: transparent;
+  border: 1px solid rgba(255,70,85,0.3);
+  color: var(--valo);
+  cursor: pointer;
+  transition: all 0.2s;
+  clip-path: polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));
+}
+.btn-ghost:hover { background: rgba(255,70,85,0.1); border-color: var(--valo); }
+
+/* Argue — in-debate submit (Apex ammo style) */
+.btn-argue {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  padding: 10px 28px;
+  background: linear-gradient(135deg, rgba(200,155,60,0.18), rgba(200,155,60,0.08));
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 0 16px rgba(200,155,60,0.15);
+  clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+}
+.btn-argue:hover {
+  background: linear-gradient(135deg, rgba(200,155,60,0.3), rgba(200,155,60,0.16));
+  transform: scale(1.02);
+  box-shadow: 0 4px 20px rgba(200,155,60,0.35);
+}
+.btn-argue:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text3);
+  box-shadow: none;
+  transform: none;
+  clip-path: none;
+}
+
+/* ─── HP / Score bar (Apex Legends HUD) ─────────────────────────────────── */
+.hp-bar-track {
+  height: 6px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+  position: relative;
+}
+.hp-bar-fill {
+  height: 100%;
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1), background 0.4s;
+  box-shadow: 0 0 10px currentColor;
+}
+.hp-bar-fill.high   { background: var(--hp-high);  color: var(--hp-high);  }
+.hp-bar-fill.mid    { background: var(--hp-mid);   color: var(--hp-mid);   }
+.hp-bar-fill.low    { background: var(--hp-low);   color: var(--hp-low);   animation: warningFlash 0.8s infinite; }
+
+/* ─── Tag / badge (LoL rank badge style) ───────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  clip-path: polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));
+}
+.tag-gold   { border:1px solid rgba(200,155,60,0.4);  background:rgba(200,155,60,0.08);  color:var(--gold);  }
+.tag-valo   { border:1px solid rgba(255,70,85,0.4);   background:rgba(255,70,85,0.08);   color:var(--valo);  }
+.tag-ow     { border:1px solid rgba(79,195,247,0.35); background:rgba(79,195,247,0.07);  color:var(--ow);    }
+.tag-apex   { border:1px solid rgba(224,123,57,0.35); background:rgba(224,123,57,0.07);  color:var(--apex);  }
+
+/* ─── Score panel (Overwatch scoreboard) ───────────────────────────────── */
+.score-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  position: relative;
+  clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+}
+.score-panel::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ─── Divider ────────────────────────────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 32px 0;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border2), transparent);
+}
+
+/* ─── Argument bubble (in-debate chat) ──────────────────────────────────── */
+.arg-bubble-user {
+  background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(79,195,247,0.03));
+  border: 1px solid rgba(79,195,247,0.2);
+  border-left: 3px solid var(--ow);
+  padding: 14px 16px;
+  position: relative;
+  clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);
+}
+.arg-bubble-ai {
+  background: linear-gradient(135deg, rgba(255,70,85,0.08), rgba(255,70,85,0.03));
+  border: 1px solid rgba(255,70,85,0.2);
+  border-right: 3px solid var(--valo);
+  padding: 14px 16px;
+  position: relative;
+  clip-path: polygon(10px 0,100% 0,100% 100%,0 100%,0 10px);
+}
+
+/* ─── Fallacy badge (pop animation) ─────────────────────────────────────── */
+.fallacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  background: rgba(255,70,85,0.12);
+  border: 1px solid rgba(255,70,85,0.4);
+  color: var(--valo);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  animation: badgePop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+/* ─── XP bar (game reward style) ────────────────────────────────────────── */
+.xp-bar-track {
+  height: 4px;
+  background: rgba(200,155,60,0.08);
+  border: 1px solid rgba(200,155,60,0.15);
+  overflow: hidden;
+}
+.xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold2), var(--gold3));
+  background-size: 200% auto;
+  animation: shimmer 2s linear infinite;
+  box-shadow: 0 0 10px var(--gold);
+  transition: width 1s cubic-bezier(0.4,0,0.2,1);
+}
